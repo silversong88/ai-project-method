@@ -17,6 +17,8 @@
 
 **Postcondition:** {{how things stand afterwards}}
 
+**Q&A:** Not held yet. {{Later: date, and confirmed by whom. Nothing is designed or built before this.}}
+
 **Decisions**
 - {{Date}}: {{what was decided, by whom, and what it replaced}}
 

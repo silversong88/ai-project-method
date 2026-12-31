@@ -61,7 +61,8 @@ class StartProjectTest(unittest.TestCase):
     def test_a_new_project_carries_its_own_working_guides(self):
         self.start()
         rules = (self.dir / "CLAUDE.md").read_text()
-        for path in ("GLOSSARY.md", "requirements/not-doing.md", "process/testing.md",
+        for path in ("GLOSSARY.md", "requirements/not-doing.md", "requirements/project-brief.md",
+                     "process/qa-sessions.md", "process/testing.md",
                      "process/fixing-bugs.md", "process/review.md", "process/look-back.md"):
             self.assertTrue((self.dir / path).is_file(), f"{path} wasn't copied")
             self.assertIn(path, rules, f"CLAUDE.md never points to {path}")

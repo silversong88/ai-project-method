@@ -7,6 +7,7 @@ An AI session has limited memory, called its context window. Plan for many short
 | Kind of knowledge | Where it lives |
 |---|---|
 | Standing rules | `CLAUDE.md` |
+| What the project is for, and its limits | `requirements/project-brief.md` |
 | What the system does, and decisions about it | `requirements/` |
 | What each word means | `GLOSSARY.md` |
 | Ideas that were turned down | `requirements/not-doing.md` |
@@ -41,7 +42,7 @@ When the user hands over a list, group it and write a plan from `requirements/te
 - **One coordinating session** owns the plan, starts each target's session and reports to the user. It doesn't build.
 - **One target at a time** if they touch the same files.
 - **Each target ends** with passing tests, a review, a clean tracker and a review note: where to look, what to try, what was decided.
-- **If the user wants little involvement,** agree what that covers. The usual version is to skip the Q&A and design approval for this list only, write down every decision, and let them review each finished target without holding up the next. Still ask before anything that can't be undone, costs money or contradicts an earlier decision.
+- **If the user wants little involvement,** agree what that covers. The usual version, for this list only, is one Q&A at the start that covers every use case on it, then no design approval. Write down every decision, and let them review each finished target without holding up the next. Still ask before anything that can't be undone, costs money or contradicts an earlier decision.
 
 ## Sharing one folder
 

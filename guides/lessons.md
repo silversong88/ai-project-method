@@ -4,7 +4,8 @@ What cost time, and what to do about it.
 
 | What happened | Do this instead |
 |---|---|
-| The user had to stop a design that followed the written use case literally. | Hold a Q&A before every design (phase 4). |
+| The user had to stop a design that followed the written use case literally. | Hold a Q&A before every use case (phase 4). |
+| Stories were written straight from the documents, and gaps turned up while building. | Hold a project Q&A before writing any (phase 2). |
 | The process map came nine days in and corrected a lot of what was already built. | Draw it in phase 1 if the workflow is complicated. |
 | A planning screen was designed, built, redesigned, then removed, because the work it organised could be automatic. | Ask "should this step exist?" before "how should it look?" |
 | The layout was changed after many screens were drawn, and they had to be restyled. | Settle the design system during the first use case or two. |

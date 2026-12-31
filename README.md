@@ -20,9 +20,10 @@ If the repository is private, the assistant needs access to it: a signed-in `git
 ```mermaid
 flowchart TD
   A[0 Ground rules] --> B[1 Read the source documents]
-  B --> C[2 Stories and use cases]
+  B --> Q[2 Project Q&A]
+  Q --> C[2 Stories and use cases]
   C --> D[3 Pick the next use case]
-  D --> E[4 Q&A]
+  D --> E[4 Use case Q&A]
   E --> F[5 Design, desktop and mobile]
   F --> G{You approve?}
   G -- change it --> F
@@ -41,12 +42,11 @@ flowchart TD
 |---|---|
 | [AGENTS.md](AGENTS.md) | Where an AI starts: what to read, what to do, where to stop |
 | [METHOD.md](METHOD.md) | The whole method, phase by phase |
-| [guides/qa-sessions.md](guides/qa-sessions.md) | How to run a Q&A that removes steps instead of adding them |
 | [guides/design-first.md](guides/design-first.md) | How screens are drawn, approved and kept in step with the app |
 | [guides/sessions-and-handover.md](guides/sessions-and-handover.md) | Working across many AI sessions without losing the thread |
 | [guides/lessons.md](guides/lessons.md) | What went wrong the first time, and what to do instead |
 | [guides/prompts.md](guides/prompts.md) | Short prompts for you to use at each step |
-| [template/process/](template/process/) | Working guides each project keeps: tests, bugs, reviews and looking back |
+| [template/process/](template/process/) | Working guides each project keeps: [Q&A sessions](template/process/qa-sessions.md), tests, bugs, reviews and looking back |
 | [template/](template/) | Files to copy into the new project: rules, hooks, scripts and their tests, requirement templates |
 | [start-project.sh](start-project.sh) | Copies the template in, without overwriting anything |
 

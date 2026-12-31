@@ -13,7 +13,7 @@ Do this before any product work. Every later session relies on it.
 
 **Ask the user** (skip what they've already told you):
 
-- What is it, who is it for, and what should be better once it exists?
+- What is it, in a sentence? The project Q&A in phase 2 goes deeper.
 - Where does development run, and where will production run? What else is on those machines that mustn't be disturbed?
 - What are the addresses for each, and who controls the domain names?
 - Which design tool? Check now that you can reach it.
@@ -31,8 +31,8 @@ Do this before any product work. Every later session relies on it.
 | The deploy script only a person can run | `scripts/deploy-prod.sh`, settings in `project.conf` |
 | The requirements tracker | `scripts/requirements_tracker.py` |
 | Tests for all of the above | `tests/ops/` |
-| The glossary, and the list of rejected ideas | `GLOSSARY.md`, `requirements/not-doing.md` |
-| Working guides for tests, bugs, reviews and looking back | `process/` |
+| The project brief, glossary and list of rejected ideas | `requirements/project-brief.md`, `GLOSSARY.md`, `requirements/not-doing.md` |
+| Working guides for Q&A, tests, bugs, reviews and looking back | `process/` |
 
 Run `scripts/test.sh`, which also tests the guard. Then make the first commit, if the user agrees.
 
@@ -42,7 +42,7 @@ Read everything the user supplied, including diagrams and examples of real work.
 
 - the kinds of people involved, what each one does, and which of them will use the system
 - the stages work goes through, from first contact to finished
-- what the documents don't say, as a numbered list of open questions
+- what the documents don't say, or disagree on, as a numbered list. These start the project Q&A
 
 Real examples matter most. They show the exceptions that a tidy workflow diagram leaves out.
 
@@ -50,9 +50,17 @@ Real examples matter most. They show the exceptions that a tidy workflow diagram
 
 **Draw a process map if the workflow is complicated.** Make a Mermaid diagram of how the business works, and give every step a permanent code (`s0001`, `s0002`…). The user can then reply "s0067 comes before s0063". Codes never change meaning and are never reused. Mark steps where AI could help differently. The original project drew this map nine days in and found large corrections, so draw it now.
 
-## Phase 2: user stories and use cases
+## Phase 2: project Q&A, then user stories and use cases
 
-Write them into `requirements/`, using the files in `requirements/templates/`.
+### First, the project Q&A
+
+**Don't write a story or use case until this is done.** The source documents say what someone thought to write down. This Q&A finds what's missing, and gets the user thinking about things they haven't considered: exceptions, permissions, privacy, what happens when something fails, what the first version leaves out.
+
+Follow the project half of [process/qa-sessions.md](template/process/qa-sessions.md). Write the answers into `requirements/project-brief.md`, sum them up, and wait for the user to confirm.
+
+### Then, the stories and use cases
+
+Write them from the confirmed brief and the source documents, into `requirements/`, using the files in `requirements/templates/`.
 
 - **User stories** (`US-<ROLE>-<nn>`), one file per role: what a person needs and why, with acceptance criteria that can be tested.
 - **Use cases** (`UC-<nn>`), one file per stage or area: who acts, what must be true first, the main flow in numbered steps, the alternative flows (`2a`, `2b`…) and how things stand at the end.
@@ -60,7 +68,7 @@ Write them into `requirements/`, using the files in `requirements/templates/`.
 
 Add each use case to the design map as "Not designed yet", then run `python3 scripts/requirements_tracker.py sync`. The tracker lists every item with its status, tests, code and a fingerprint of its text. If a finished item's text changes, it becomes **Changed**, and the next prompt tells the AI it needs development.
 
-**Gate 1:** the user confirms or corrects the stories and use cases.
+**Gate 1:** the user has confirmed the project brief, and then confirms or corrects the stories and use cases.
 
 ## Phase 3: pick the next use case
 
@@ -80,13 +88,13 @@ The first time through, propose the tech stack here too, with reasons, and agree
 
 **Gate 2:** the user picks.
 
-## Phase 4: Q&A
+## Phase 4: use case Q&A
 
-Never go straight from a written use case to a design. A first-draft use case describes how work is done by hand today, and the point is to need less of that.
+**Do this before starting any use case, every time.** Never go straight from a written use case to a design. It was written early, with the whole project in mind. This Q&A looks at one use case closely: it finds what's still unknown, and raises what the user hasn't thought of. It also looks for steps to remove, because a first draft usually describes how work is done by hand today.
 
-Read the use case, its stories, the source documents and the neighbouring screens. Summarise the flow and where steps could go. Then ask grouped questions, with your recommendation first. Ask only what can be answered now, and hold back anything that depends on another answer. [guides/qa-sessions.md](guides/qa-sessions.md) has the details.
+Follow the use case half of [process/qa-sessions.md](template/process/qa-sessions.md). Don't ask again what the project Q&A settled, unless something has changed. A simple use case may need only one round.
 
-Afterwards, **rewrite the use case and stories from the answers**, with the date and who decided, and run `sync`. New or changed words go in `GLOSSARY.md`, and ideas the user turned down go in `requirements/not-doing.md`. An answer that lives only in the chat is lost.
+Sum up what you've understood and wait for the user to confirm it. Then **rewrite the use case and stories from the answers**, with the date and who decided, and run `sync`. New or changed words go in `GLOSSARY.md`, and ideas the user turned down go in `requirements/not-doing.md`. An answer that lives only in the chat is lost.
 
 ## Phase 5: design
 

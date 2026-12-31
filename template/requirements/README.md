@@ -1,9 +1,10 @@
 # Requirements
 
-User stories and use cases, written from {{SOURCE DOCUMENTS}}. This page is an index, so keep it short. Decisions belong in the story or use case they affect.
+User stories and use cases, written from `project-brief.md` and {{SOURCE DOCUMENTS}}. This page is an index, so keep it short. Decisions belong in the story or use case they affect.
 
 | Path | What's in it |
 |---|---|
+| `project-brief.md` | What the project is for and its limits, from the project Q&A. Read this first |
 | `TRACKER.md` | Status of every item, with its tests, code and change log. Written by the script |
 | `user-stories/` | One file per role |
 | `use-cases/` | One file per stage or area |

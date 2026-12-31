@@ -8,7 +8,7 @@ This file is the rule book. When the user states a standing rule, add it here st
 
 One use case at a time, in this order: **Q&A → requirements → design → approval → tests → code → check → review → record → look back.**
 
-1. **Q&A.** Read the use case, its stories, the source documents and the neighbouring screens. Then ask the user two to four grouped questions a round, with your recommendation first. Hold back any that depend on an open answer, and finish by summing up and getting a yes. Aim for fewer steps, and let the system or AI do what it can.
+1. **Q&A, before every use case, however simple.** Follow `process/qa-sessions.md`. Find what you don't know, raise what the user hasn't considered, and look for steps to remove. Sum up and get a yes before any design or code.
 2. **Requirements.** Rewrite the stories and use case from the answers, dated.
 3. **Design.** Draw it and wait for the user's approval.
 4. **Build.** Tests first. If it's too big for one session, cut it into thin slices the user can try, each going from screen to database.
@@ -16,12 +16,15 @@ One use case at a time, in this order: **Q&A → requirements → design → app
 6. **Record.** Update the documents and designs, and mark the items done.
 7. **Look back.** Turn what went wrong into a check or a rule.
 
+No story or use case is written until the project Q&A is done and the user has confirmed `requirements/project-brief.md`. Hold it again, for the new part only, if the project grows a whole new area.
+
 When asked what to do next, recommend one item with reasons. Put Changed items and bugs before new features. Check `requirements/not-doing.md` first, and don't suggest what's in it again without saying so.
 
 Read the guide when you reach the step:
 
 | When | Read |
 |---|---|
+| Before the first stories are written, and before each use case | `process/qa-sessions.md` |
 | Before the first test of a piece of work | `process/testing.md` |
 | Something's broken and the cause isn't obvious | `process/fixing-bugs.md` |
 | The work is finished, before you offer to commit | `process/review.md` |

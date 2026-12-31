@@ -5,6 +5,7 @@ Written {{date}}. The user's request, in their words: "{{…}}"
 ## How to run it
 
 - **Gates:** {{all as usual, or which ones the user loosened for this list, in their words}}
+- **Q&A:** {{before each use case as usual, or one at the start covering every use case here}}
 - **Commits:** {{allowed per target, or ask}}
 - **Order:** bugs first, then small additions, then new features. One target at a time.
 

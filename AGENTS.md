@@ -9,7 +9,8 @@ You've been pointed at this repository to set up or run a project with this meth
 3. Work through phase 0. Ask the setup questions in one or two grouped rounds, with your recommendation first.
 4. Fill in every `{{…}}` in the project's `CLAUDE.md`. Delete the parts that don't apply. Fill in `project.conf` as far as it's known.
 5. Run `scripts/test.sh` and see it pass. Offer to make the first commit.
-6. Carry on with phases 1 and 2, then stop at gate 1.
+6. Read the source documents (phase 1), then hold the project Q&A. **Don't write any story or use case until the user has confirmed the brief** (gate 1a).
+7. Write the stories and use cases, then stop at gate 1b.
 
 After that, the project's own `CLAUDE.md` is the rule book. Don't rely on this repository from then on.
 
@@ -21,8 +22,10 @@ Read its `CLAUDE.md`, then `requirements/README.md`. Search `requirements/TRACKE
 
 | Gate | When | What counts as a yes |
 |---|---|---|
-| 1 | Stories and use cases are written from the source documents | They confirm them, or correct them |
+| 1a | The project Q&A is done, before any story or use case is written | They confirm the project brief |
+| 1b | The stories and use cases are written | They confirm them, or correct them |
 | 2 | You recommend the next use case | They pick it |
+| 2a | The Q&A for that use case is done, before any design or code | They confirm your summary |
 | 3 | The design is drawn | They approve that design in words |
 | 4 | Work is tested, reviewed and ready to commit | They ask for the commit, or allowed commits for this piece of work beforehand |
 | 5 | Work is ready for production | They run the deploy script themselves |
@@ -31,6 +34,7 @@ Silence isn't a yes. A yes for one design or commit doesn't cover the next. The 
 
 ## Rules that always apply
 
+- **Q&A first, twice over.** Once for the whole project before any story is written, and again before you start each use case. Find what you don't know, and raise what the user hasn't considered.
 - **Tests first.** Write a failing test, then the code, then tidy up. A bug fix starts with a test that reproduces the bug.
 - **No theory before a failing command.** For a bug, first make it fail on demand.
 - **Someone else reviews it.** Two fresh reviewers check each piece of work before you offer to commit it.

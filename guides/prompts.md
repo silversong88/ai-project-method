@@ -7,12 +7,13 @@ You don't need exact wording. These cover the usual steps.
 - `Read AGENTS.md in <address> and follow it to set up this project. Stop at every gate.`
 - `Read the documents in this folder. Tell me who the users are, how the work flows, and what the documents don't say.`
 - `Draw a process map of how we work, with a code on every step, so I can correct it.`
-- `Write the user stories and use cases from this.`
+- `Before you write any stories, question me about the whole project. Find what you don't know, and raise things I haven't thought about.`
+- `Write the user stories and use cases from the brief.`
 
 **The loop**
 
 - `Identify the next logical use case to develop next.`
-- `Go through the designs and documents, then question me until you really understand this flow. I want it to need as few steps as possible, with AI helping where it's useful.`
+- `Before we start this use case, go through the designs and documents, then question me until you really understand the flow. Raise anything I haven't considered. I want it to need as few steps as possible, with AI helping where it's useful.`
 - `Draw it.` then `Show me the designs to review.`
 - `Approve, build it.`
 - `Start the dev server so I can test.`
