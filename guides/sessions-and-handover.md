@@ -8,6 +8,7 @@ An AI session has limited memory, called its context window. Plan for many short
 |---|---|
 | Standing rules | `CLAUDE.md` |
 | What the project is for, and its limits | `requirements/project-brief.md` |
+| What it's built with, and why | `requirements/tech-stack.md` |
 | What the system does, and decisions about it | `requirements/` |
 | What each word means | `GLOSSARY.md` |
 | Ideas that were turned down | `requirements/not-doing.md` |

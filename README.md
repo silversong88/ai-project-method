@@ -22,7 +22,8 @@ flowchart TD
   A[0 Ground rules] --> B[1 Read the source documents]
   B --> Q[2 Project Q&A]
   Q --> C[2 Stories and use cases]
-  C --> D[3 Pick the next use case]
+  C --> T[2 Tech stack, recommended and justified]
+  T --> D[3 Pick the next use case]
   D --> E[4 Use case Q&A]
   E --> F[5 Design, desktop and mobile]
   F --> G{You approve?}
@@ -46,7 +47,7 @@ flowchart TD
 | [guides/sessions-and-handover.md](guides/sessions-and-handover.md) | Working across many AI sessions without losing the thread |
 | [guides/lessons.md](guides/lessons.md) | What went wrong the first time, and what to do instead |
 | [guides/prompts.md](guides/prompts.md) | Short prompts for you to use at each step |
-| [template/process/](template/process/) | Working guides each project keeps: [Q&A sessions](template/process/qa-sessions.md), tests, bugs, reviews and looking back |
+| [template/process/](template/process/) | Working guides each project keeps: [Q&A sessions](template/process/qa-sessions.md), [choosing the tech stack](template/process/tech-stack.md), tests, bugs, reviews and looking back |
 | [template/](template/) | Files to copy into the new project: rules, hooks, scripts and their tests, requirement templates |
 | [start-project.sh](start-project.sh) | Copies the template in, without overwriting anything |
 

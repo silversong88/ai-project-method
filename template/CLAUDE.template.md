@@ -25,6 +25,7 @@ Read the guide when you reach the step:
 | When | Read |
 |---|---|
 | Before the first stories are written, and before each use case | `process/qa-sessions.md` |
+| Before the first use case is picked, or when the stack needs to change | `process/tech-stack.md` |
 | Before the first test of a piece of work | `process/testing.md` |
 | Something's broken and the cause isn't obvious | `process/fixing-bugs.md` |
 | The work is finished, before you offer to commit | `process/review.md` |
@@ -85,7 +86,7 @@ Every screen, and every change to one, is designed in {{DESIGN TOOL}} and approv
 
 ## Tech stack
 
-Agreed with the user on {{DATE}}.
+Agreed with the user on {{DATE}}. The reasons, alternatives and costs are in `requirements/tech-stack.md`. Until it's agreed, install nothing and write no application code. Changing it, or adding a paid service or large dependency, needs the user's agreement.
 
 | Part | Choice | Where |
 |---|---|---|

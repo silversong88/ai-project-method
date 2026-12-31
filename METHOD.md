@@ -17,7 +17,7 @@ Do this before any product work. Every later session relies on it.
 - Where does development run, and where will production run? What else is on those machines that mustn't be disturbed?
 - What are the addresses for each, and who controls the domain names?
 - Which design tool? Check now that you can reach it.
-- Is there a tech stack they want? If not, say you'll propose one in phase 3, once the requirements show what's needed.
+- Is there any technology they must use, or want to avoid? Don't choose the tech stack yet. You'll recommend one at the end of phase 2, once the requirements show what's needed.
 - Should the requirements be committed? Recommend yes if the repository is private. They're ignored by default, because they can hold customer names and business detail.
 - Do they want every prompt and reply logged locally? The log is on by default.
 
@@ -32,7 +32,8 @@ Do this before any product work. Every later session relies on it.
 | The requirements tracker | `scripts/requirements_tracker.py` |
 | Tests for all of the above | `tests/ops/` |
 | The project brief, glossary and list of rejected ideas | `requirements/project-brief.md`, `GLOSSARY.md`, `requirements/not-doing.md` |
-| Working guides for Q&A, tests, bugs, reviews and looking back | `process/` |
+| The tech stack, with the reasons for it | `requirements/tech-stack.md` |
+| Working guides for Q&A, the tech stack, tests, bugs, reviews and looking back | `process/` |
 
 Run `scripts/test.sh`, which also tests the guard. Then make the first commit, if the user agrees.
 
@@ -50,7 +51,7 @@ Real examples matter most. They show the exceptions that a tidy workflow diagram
 
 **Draw a process map if the workflow is complicated.** Make a Mermaid diagram of how the business works, and give every step a permanent code (`s0001`, `s0002`…). The user can then reply "s0067 comes before s0063". Codes never change meaning and are never reused. Mark steps where AI could help differently. The original project drew this map nine days in and found large corrections, so draw it now.
 
-## Phase 2: project Q&A, then user stories and use cases
+## Phase 2: project Q&A, stories and use cases, tech stack
 
 ### First, the project Q&A
 
@@ -68,7 +69,15 @@ Write them from the confirmed brief and the source documents, into `requirements
 
 Add each use case to the design map as "Not designed yet", then run `python3 scripts/requirements_tracker.py sync`. The tracker lists every item with its status, tests, code and a fingerprint of its text. If a finished item's text changes, it becomes **Changed**, and the next prompt tells the AI it needs development.
 
-**Gate 1:** the user has confirmed the project brief, and then confirms or corrects the stories and use cases.
+**Gates 1a and 1b:** the user has confirmed the project brief, and then confirms or corrects the stories and use cases.
+
+### Last, the tech stack
+
+**Recommend what to build it with, and justify it.** This waits until now because the requirements should decide the technology, not the other way round.
+
+Follow [process/tech-stack.md](template/process/tech-stack.md). Tie every choice to something this project needs, check current versions, prices and support dates instead of relying on memory, and give real alternatives for the choices that are hard to change. Write it in `requirements/tech-stack.md`, and explain it to the user in plain words.
+
+**Gate 1c:** the user agrees the tech stack. Until then, install nothing and write no application code. Afterwards, record it in `CLAUDE.md`, set up the empty project, and add its checks to `scripts/test-stages.txt`.
 
 ## Phase 3: pick the next use case
 
@@ -83,8 +92,6 @@ Start with the one that creates the records everything else needs. After that, f
 **If it's too big for one session, slice it.** Each slice is thin but complete: it goes from the screen to the database, and the user can try it when it's done. "Record a payment, one method, no refunds" is a slice. "All the database tables" isn't. For each, write down what must be finished first, using `requirements/templates/plan.md`, and do any tidying that makes the slices easier before them.
 
 Check `requirements/not-doing.md` before you suggest anything new.
-
-The first time through, propose the tech stack here too, with reasons, and agree it. Record the choice in `CLAUDE.md`, and add the stack's checks to `scripts/test-stages.txt`.
 
 **Gate 2:** the user picks.
 

@@ -11,6 +11,7 @@ You've been pointed at this repository to set up or run a project with this meth
 5. Run `scripts/test.sh` and see it pass. Offer to make the first commit.
 6. Read the source documents (phase 1), then hold the project Q&A. **Don't write any story or use case until the user has confirmed the brief** (gate 1a).
 7. Write the stories and use cases, then stop at gate 1b.
+8. Recommend the tech stack, with your reasons, then stop at gate 1c. Install nothing and write no application code before that.
 
 After that, the project's own `CLAUDE.md` is the rule book. Don't rely on this repository from then on.
 
@@ -24,6 +25,7 @@ Read its `CLAUDE.md`, then `requirements/README.md`. Search `requirements/TRACKE
 |---|---|---|
 | 1a | The project Q&A is done, before any story or use case is written | They confirm the project brief |
 | 1b | The stories and use cases are written | They confirm them, or correct them |
+| 1c | You've recommended a tech stack and justified it, before anything is installed | They agree it, or change it |
 | 2 | You recommend the next use case | They pick it |
 | 2a | The Q&A for that use case is done, before any design or code | They confirm your summary |
 | 3 | The design is drawn | They approve that design in words |

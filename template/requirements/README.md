@@ -5,6 +5,7 @@ User stories and use cases, written from `project-brief.md` and {{SOURCE DOCUMEN
 | Path | What's in it |
 |---|---|
 | `project-brief.md` | What the project is for and its limits, from the project Q&A. Read this first |
+| `tech-stack.md` | What it's built with, and why |
 | `TRACKER.md` | Status of every item, with its tests, code and change log. Written by the script |
 | `user-stories/` | One file per role |
 | `use-cases/` | One file per stage or area |

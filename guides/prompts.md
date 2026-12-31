@@ -9,6 +9,7 @@ You don't need exact wording. These cover the usual steps.
 - `Draw a process map of how we work, with a code on every step, so I can correct it.`
 - `Before you write any stories, question me about the whole project. Find what you don't know, and raise things I haven't thought about.`
 - `Write the user stories and use cases from the brief.`
+- `Recommend a tech stack for this. Justify each choice from our requirements, and tell me the alternatives, costs and drawbacks in plain English.`
 
 **The loop**
 

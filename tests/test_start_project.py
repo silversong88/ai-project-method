@@ -62,6 +62,7 @@ class StartProjectTest(unittest.TestCase):
         self.start()
         rules = (self.dir / "CLAUDE.md").read_text()
         for path in ("GLOSSARY.md", "requirements/not-doing.md", "requirements/project-brief.md",
+                     "requirements/tech-stack.md", "process/tech-stack.md",
                      "process/qa-sessions.md", "process/testing.md",
                      "process/fixing-bugs.md", "process/review.md", "process/look-back.md"):
             self.assertTrue((self.dir / path).is_file(), f"{path} wasn't copied")
