@@ -27,10 +27,11 @@ flowchart TD
   F --> G{You approve?}
   G -- change it --> F
   G -- yes --> H[6 Build, tests first]
-  H --> I[7 Check and record]
+  H --> I[7 Check, review and record]
   I --> J{You try it}
   J -- something's off --> E
-  J -- good --> D
+  J -- good --> L[Look back]
+  L --> D
   I -. when you decide .-> K[8 You deploy]
 ```
 
@@ -45,6 +46,7 @@ flowchart TD
 | [guides/sessions-and-handover.md](guides/sessions-and-handover.md) | Working across many AI sessions without losing the thread |
 | [guides/lessons.md](guides/lessons.md) | What went wrong the first time, and what to do instead |
 | [guides/prompts.md](guides/prompts.md) | Short prompts for you to use at each step |
+| [template/process/](template/process/) | Working guides each project keeps: tests, bugs, reviews and looking back |
 | [template/](template/) | Files to copy into the new project: rules, hooks, scripts and their tests, requirement templates |
 | [start-project.sh](start-project.sh) | Copies the template in, without overwriting anything |
 
@@ -53,3 +55,7 @@ flowchart TD
 - **Any AI assistant that can edit files and run commands.** The hooks in the template run by themselves only in Claude Code. [AGENTS.md](AGENTS.md) says what other assistants do by hand.
 - **A design tool the AI can draw in.** The original used [Paper](https://paper.design) through its MCP server. Figma or plain HTML mock-ups work too.
 - **Python 3, bash and git** for the scripts. The method doesn't depend on any language or framework.
+
+## Credits
+
+The review by two separate reviewers, the glossary, the bug routine, the look back, complete slices, the test rules, asking questions in dependency order and the list of rejected ideas are adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT licence), rewritten to fit this method.

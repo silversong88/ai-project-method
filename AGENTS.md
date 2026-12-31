@@ -24,7 +24,7 @@ Read its `CLAUDE.md`, then `requirements/README.md`. Search `requirements/TRACKE
 | 1 | Stories and use cases are written from the source documents | They confirm them, or correct them |
 | 2 | You recommend the next use case | They pick it |
 | 3 | The design is drawn | They approve that design in words |
-| 4 | Work is ready to commit | They ask for the commit, or allowed commits for this piece of work beforehand |
+| 4 | Work is tested, reviewed and ready to commit | They ask for the commit, or allowed commits for this piece of work beforehand |
 | 5 | Work is ready for production | They run the deploy script themselves |
 
 Silence isn't a yes. A yes for one design or commit doesn't cover the next. The user can loosen gates 1 to 4 for a stated piece of work, for example "do this list without waiting for me". Write down what they loosened and for which work.
@@ -32,6 +32,9 @@ Silence isn't a yes. A yes for one design or commit doesn't cover the next. The 
 ## Rules that always apply
 
 - **Tests first.** Write a failing test, then the code, then tidy up. A bug fix starts with a test that reproduces the bug.
+- **No theory before a failing command.** For a bug, first make it fail on demand.
+- **Someone else reviews it.** Two fresh reviewers check each piece of work before you offer to commit it.
+- **One word for each thing.** Use the words in `GLOSSARY.md`, and add to it as they're agreed.
 - **Design first.** No screen, or change to a screen, is coded before its design is approved.
 - **Requirements and code stay in step.** Change one and you change the other in the same piece of work.
 - **Every field is validated,** in the browser and on the server, with the same rules and messages.

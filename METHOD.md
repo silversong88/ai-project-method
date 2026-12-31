@@ -31,6 +31,8 @@ Do this before any product work. Every later session relies on it.
 | The deploy script only a person can run | `scripts/deploy-prod.sh`, settings in `project.conf` |
 | The requirements tracker | `scripts/requirements_tracker.py` |
 | Tests for all of the above | `tests/ops/` |
+| The glossary, and the list of rejected ideas | `GLOSSARY.md`, `requirements/not-doing.md` |
+| Working guides for tests, bugs, reviews and looking back | `process/` |
 
 Run `scripts/test.sh`, which also tests the guard. Then make the first commit, if the user agrees.
 
@@ -43,6 +45,8 @@ Read everything the user supplied, including diagrams and examples of real work.
 - what the documents don't say, as a numbered list of open questions
 
 Real examples matter most. They show the exceptions that a tidy workflow diagram leaves out.
+
+**Start the glossary.** Fill in `GLOSSARY.md` with the words the business uses, one agreed word for each thing. Ask about any word that means two things, or two words that mean one. It grows during every Q&A.
 
 **Draw a process map if the workflow is complicated.** Make a Mermaid diagram of how the business works, and give every step a permanent code (`s0001`, `s0002`…). The user can then reply "s0067 comes before s0063". Codes never change meaning and are never reused. Mark steps where AI could help differently. The original project drew this map nine days in and found large corrections, so draw it now.
 
@@ -68,6 +72,10 @@ Work on one use case at a time. Recommend one, and say why in a few lines:
 
 Start with the one that creates the records everything else needs. After that, finish what's broken or marked Changed before starting something new.
 
+**If it's too big for one session, slice it.** Each slice is thin but complete: it goes from the screen to the database, and the user can try it when it's done. "Record a payment, one method, no refunds" is a slice. "All the database tables" isn't. For each, write down what must be finished first, using `requirements/templates/plan.md`, and do any tidying that makes the slices easier before them.
+
+Check `requirements/not-doing.md` before you suggest anything new.
+
 The first time through, propose the tech stack here too, with reasons, and agree it. Record the choice in `CLAUDE.md`, and add the stack's checks to `scripts/test-stages.txt`.
 
 **Gate 2:** the user picks.
@@ -76,9 +84,9 @@ The first time through, propose the tech stack here too, with reasons, and agree
 
 Never go straight from a written use case to a design. A first-draft use case describes how work is done by hand today, and the point is to need less of that.
 
-Read the use case, its stories, the source documents and the neighbouring screens. Summarise the flow and where steps could go. Then ask grouped questions, with your recommendation first. [guides/qa-sessions.md](guides/qa-sessions.md) has the details.
+Read the use case, its stories, the source documents and the neighbouring screens. Summarise the flow and where steps could go. Then ask grouped questions, with your recommendation first. Ask only what can be answered now, and hold back anything that depends on another answer. [guides/qa-sessions.md](guides/qa-sessions.md) has the details.
 
-Afterwards, **rewrite the use case and stories from the answers**, with the date and who decided, and run `sync`. An answer that lives only in the chat is lost.
+Afterwards, **rewrite the use case and stories from the answers**, with the date and who decided, and run `sync`. New or changed words go in `GLOSSARY.md`, and ideas the user turned down go in `requirements/not-doing.md`. An answer that lives only in the chat is lost.
 
 ## Phase 5: design
 
@@ -90,34 +98,39 @@ Work with no screen skips this phase.
 
 ## Phase 6: build
 
+Read [process/testing.md](template/process/testing.md) first. For a bug, follow [process/fixing-bugs.md](template/process/fixing-bugs.md).
+
 1. Mark the items: `python3 scripts/requirements_tracker.py set <ID> "In progress"`.
-2. Turn each acceptance criterion into at least one test. See it fail, for the right reason.
-3. Write the least code that passes. Tidy up while it stays green.
-4. Go inside out: rules and sums first, then the database and server, then the screen.
+2. Take one acceptance criterion. Write a test for it and see it fail, for the right reason.
+3. Write the least code that passes. Tidy up while it stays green. Then take the next one, until every criterion has at least one test.
+4. Within a slice, go inside out: rules and sums first, then the database and server, then the screen.
 5. If something has to differ from the design, change the design too. If it's more than a detail, ask again.
 
 Keep logic out of screen code so it can be tested without a browser. Write each field rule once and use it in both the browser and the server. The server's answer is the one that counts.
 
-## Phase 7: check and record
+## Phase 7: check, review and record
 
 A piece of work is finished when all of these are true:
 
 - [ ] `scripts/test.sh` passes, every stage
 - [ ] The screens have been opened and used in the running app, on desktop and phone sizes
+- [ ] Two fresh reviewers have checked it, one against the requirements and one against the rules, and their real findings are fixed ([process/review.md](template/process/review.md))
 - [ ] Any test data made for that has been removed
 - [ ] Stories and use cases describe what was built
 - [ ] The designs match the app, and the design map is right
 - [ ] Items are marked done: `python3 scripts/requirements_tracker.py done <ID> --tests <paths> --code <paths>`
 - [ ] `python3 scripts/requirements_tracker.py check` passes
 
-Then tell the user what to try and where, what you decided for them, which tests you added, how the tracker changed, and what you couldn't check.
+Then tell the user what to try and where, what you decided for them, which tests you added, what the review found, how the tracker changed, and what you couldn't check.
 
 **Gate 4:** commit when the user asks. One piece of work per commit, with the story and use case IDs in the subject.
 
 **Then the user tries it with real work.** Don't skip this. In the original project, putting one real order through found several faults that a passing test suite hadn't. Treat what they find like this:
 
-- **It doesn't do what the use case says:** it's a bug. Reproduce it with a test, then fix it.
+- **It doesn't do what the use case says:** it's a bug. Follow [process/fixing-bugs.md](template/process/fixing-bugs.md).
 - **It does, but the use case is wrong:** go back to phase 4. Change the requirement first, then the code.
+
+**Look back.** After each use case, spend a few minutes on how the work went, and turn what went wrong into an automatic check or a rule ([process/look-back.md](template/process/look-back.md)). Suggest up to three changes, and make the ones the user agrees to.
 
 ## Phase 8: deploy
 

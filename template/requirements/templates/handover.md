@@ -25,6 +25,7 @@ Written {{date}} at {{n}}% context. Read `CLAUDE.md` first, then this.
 
 - **Tests:** {{result of scripts/test.sh}}
 - **Uncommitted files:** {{which are this work's, and which belong to someone else}}
+- **Review:** {{done, and what's left to fix, or not yet}}
 - **Designs:** {{file, page, approved or not}}
 - **Test data to remove:** {{…}}
 - **Watch out for:** {{traps already found}}

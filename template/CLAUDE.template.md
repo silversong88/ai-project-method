@@ -6,15 +6,30 @@ This file is the rule book. When the user states a standing rule, add it here st
 
 ## How we work
 
-One use case at a time, in this order: **Q&A → requirements → design → approval → tests → code → check → record.**
+One use case at a time, in this order: **Q&A → requirements → design → approval → tests → code → check → review → record → look back.**
 
-1. **Q&A.** Read the use case, its stories, the source documents and the neighbouring screens. Then ask the user two to four grouped questions a round, with your recommendation first. Aim for fewer steps, and let the system or AI do what it can.
+1. **Q&A.** Read the use case, its stories, the source documents and the neighbouring screens. Then ask the user two to four grouped questions a round, with your recommendation first. Hold back any that depend on an open answer, and finish by summing up and getting a yes. Aim for fewer steps, and let the system or AI do what it can.
 2. **Requirements.** Rewrite the stories and use case from the answers, dated.
 3. **Design.** Draw it and wait for the user's approval.
-4. **Build.** Tests first.
-5. **Check and record.** Use the running app, update the documents and designs, and mark the items done.
+4. **Build.** Tests first. If it's too big for one session, cut it into thin slices the user can try, each going from screen to database.
+5. **Check and review.** Use the running app, then have it reviewed.
+6. **Record.** Update the documents and designs, and mark the items done.
+7. **Look back.** Turn what went wrong into a check or a rule.
 
-When asked what to do next, recommend one item with reasons. Put Changed items and bugs before new features.
+When asked what to do next, recommend one item with reasons. Put Changed items and bugs before new features. Check `requirements/not-doing.md` first, and don't suggest what's in it again without saying so.
+
+Read the guide when you reach the step:
+
+| When | Read |
+|---|---|
+| Before the first test of a piece of work | `process/testing.md` |
+| Something's broken and the cause isn't obvious | `process/fixing-bugs.md` |
+| The work is finished, before you offer to commit | `process/review.md` |
+| After each use case or hard bug | `process/look-back.md` |
+
+## Words
+
+`GLOSSARY.md` holds the agreed word for each thing. Read it before writing requirements, screens, code or tests, and use its words. When a word is agreed or changed, update it straight away.
 
 ## Requirements are living documents
 
@@ -32,11 +47,14 @@ User stories and use cases are in `requirements/`; start at `requirements/README
 
 ## Tests first, always
 
+Work one test at a time:
+
 1. **Red:** write a test and see it fail for the right reason.
 2. **Green:** write the least code that passes.
 3. **Refactor:** tidy up while it stays green.
 
-- Bug fixes start with a test that reproduces the bug.
+- For a bug, make it fail on demand before you guess at the cause. The fix starts with a test that reproduces it.
+- Expected results come from a worked example, never from repeating the code's own sum.
 - `scripts/test.sh` runs the whole suite and is the deploy gate. New kinds of check go in `scripts/test-stages.txt`. Never commit with it failing.
 - Keep it fast with caches, parallel stages and cheap set-up, never by skipping tests.
 - Tests use their own database, and never call real outside services or a real AI.
@@ -83,6 +101,7 @@ Agreed with the user on {{DATE}}.
 
 ## Git
 
+- Nothing is offered for commit until it's been reviewed as `process/review.md` says.
 - `main` is the production branch. Commit only when the user asks, or has allowed it for this piece of work.
 - One piece of work per commit, with story and use case IDs in the subject and what changed and why in the body.
 - Never commit secrets or customers' details. Check with the user before adding a remote or pushing.
@@ -99,4 +118,4 @@ Hooks write every prompt and reply to `logs/conversation-log.md`, which is git-i
 
 ## Reporting
 
-At the end of a piece of work, say what to try and where, which stories and use cases it covered, how the tracker changed, which tests you added and that the suite passes, what you decided for the user, and what you couldn't check.
+At the end of a piece of work, say what to try and where, which stories and use cases it covered, how the tracker changed, which tests you added and that the suite passes, what the review found, what you decided for the user, and what you couldn't check.

@@ -7,6 +7,7 @@ User stories and use cases, written from {{SOURCE DOCUMENTS}}. This page is an i
 | `TRACKER.md` | Status of every item, with its tests, code and change log. Written by the script |
 | `user-stories/` | One file per role |
 | `use-cases/` | One file per stage or area |
+| `not-doing.md` | Ideas that were turned down, and why |
 | `templates/` | Copy these. The tracker ignores them |
 
 ## Roles

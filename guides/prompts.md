@@ -16,18 +16,21 @@ You don't need exact wording. These cover the usual steps.
 - `Draw it.` then `Show me the designs to review.`
 - `Approve, build it.`
 - `Start the dev server so I can test.`
+- `Review it with fresh eyes before we commit.`
 - `Commit it.`
+- `Look back at this session. What should we change so it goes better next time?`
 
 **When something's wrong**
 
-- `I did <this> with a real job. I expected <that>, but <this> happened. Find out why before you fix it.`
+- `I did <this> with a real job. I expected <that>, but <this> happened. Make it fail on demand before you guess why.`
 - `This screen is too crowded. What does someone need here 80% of the time?`
 - `Explain what this is for and whether we still need it.`
-- `Drop it, and remove the code and designs that go with it.`
+- `Drop it, remove the code and designs that go with it, and note why in not-doing.md.`
 
 **Keeping it healthy**
 
 - `From now on, always <rule>. Write it into CLAUDE.md so I don't have to repeat it.`
+- `We call this <word>, not <word>. Put it in the glossary and use it everywhere.`
 - `Check all the work so far for loose ends and anything uncommitted.`
 - `Your context is nearly full. Hand over to a new session and retire this one.`
 - `Here's a list. Group it, write a plan, and do one target at a time. Let me review each one, but don't wait for me before starting the next.`

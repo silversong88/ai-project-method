@@ -12,6 +12,8 @@ What cost time, and what to do about it.
 | The test suite crept from 15 seconds to around a minute as tests grew. | Print the time of each stage. Use caches, parallel stages and cheap database set-up. Never skip tests in the gate. |
 | Passing tests missed faults that one real order found. | The user tries each finished piece with real work. |
 | An AI feature put an enquiry on the wrong customer. | When the AI isn't sure, it asks. A person confirms anything that matters. |
+| The method had no separate review step before a commit. | Two fresh reviewers before each commit (`process/review.md`). |
+| Words drifted: "line items" became "deliverables", "client" became "customer", and "stage" had three meanings. | Agree the words in `GLOSSARY.md` from phase 1. |
 | Tests called a real, paid AI service. | Blank the key in test settings, and test that it's blank. |
 | Seven finished features sat uncommitted and tangled together in one folder. | Commit each piece when it's done. |
 | Sessions ran out of memory part-way through. | Hand over at half full, through a file. |
@@ -26,4 +28,4 @@ What cost time, and what to do about it.
 - **Recommendations first.** Most questions came with a recommended answer, which makes deciding quicker.
 - **A tracker that notices.** Edited stories came back as open work without anyone having to remember them.
 - **"What's next?" as a routine.** The AI recommends the next use case, and the user decides.
-- **Dropping things.** Twelve stories and use cases were removed on purpose, and leftover code was cleaned up.
+- **Dropping things.** Twelve stories and use cases were removed on purpose, and leftover code was cleaned up. Record them in `requirements/not-doing.md`.

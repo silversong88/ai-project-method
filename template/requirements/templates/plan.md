@@ -10,9 +10,11 @@ Written {{date}}. The user's request, in their words: "{{…}}"
 
 ## Targets
 
-| | Target | Items | Status | Handover |
-|---|---|---|---|---|
-| A | | | Not started | |
+Each target is a thin, complete slice: it works from screen to database, fits in one session, and gives the user something to try. Tidying that makes the rest easier goes first.
+
+| | Target | Items | Needs first | The user can then try | Status | Handover |
+|---|---|---|---|---|---|---|
+| A | | | Nothing | | Not started | |
 
 ### A · {{name}}
 

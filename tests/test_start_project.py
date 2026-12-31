@@ -58,6 +58,14 @@ class StartProjectTest(unittest.TestCase):
         check = self.run_in("python3", "scripts/requirements_tracker.py", "check")
         self.assertEqual(check.returncode, 0, check.stdout)
 
+    def test_a_new_project_carries_its_own_working_guides(self):
+        self.start()
+        rules = (self.dir / "CLAUDE.md").read_text()
+        for path in ("GLOSSARY.md", "requirements/not-doing.md", "process/testing.md",
+                     "process/fixing-bugs.md", "process/review.md", "process/look-back.md"):
+            self.assertTrue((self.dir / path).is_file(), f"{path} wasn't copied")
+            self.assertIn(path, rules, f"CLAUDE.md never points to {path}")
+
     def test_never_overwrites_what_is_there(self):
         self.dir.mkdir()
         (self.dir / "CLAUDE.md").write_text("mine")
@@ -68,7 +76,8 @@ class StartProjectTest(unittest.TestCase):
 
 class LinksTest(unittest.TestCase):
     def test_links_between_the_documents_work(self):
-        for doc in [*ROOT.glob("*.md"), *(ROOT / "guides").glob("*.md")]:
+        for doc in [*ROOT.glob("*.md"), *(ROOT / "guides").glob("*.md"),
+                    *(ROOT / "template" / "process").glob("*.md")]:
             for link in re.findall(r"\]\((?!https?:)([^)#]+)", doc.read_text()):
                 self.assertTrue((doc.parent / link).exists(), f"{doc.name} links to {link}")
 
