@@ -1,0 +1,7 @@
+# One stage per line: name|command. All of them run side by side, so they must not depend on
+# each other. Every new kind of check goes here. This list is the deploy gate.
+ops|python3 -m unittest discover -s tests/ops
+# types|npm run -s check
+# format|npm run -s lint:format
+# lint|npm run -s lint
+# tests|npx vitest run

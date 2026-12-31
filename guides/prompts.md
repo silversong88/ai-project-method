@@ -1,0 +1,33 @@
+# Prompts for you to use
+
+You don't need exact wording. These cover the usual steps.
+
+**Starting**
+
+- `Read AGENTS.md in <address> and follow it to set up this project. Stop at every gate.`
+- `Read the documents in this folder. Tell me who the users are, how the work flows, and what the documents don't say.`
+- `Draw a process map of how we work, with a code on every step, so I can correct it.`
+- `Write the user stories and use cases from this.`
+
+**The loop**
+
+- `Identify the next logical use case to develop next.`
+- `Go through the designs and documents, then question me until you really understand this flow. I want it to need as few steps as possible, with AI helping where it's useful.`
+- `Draw it.` then `Show me the designs to review.`
+- `Approve, build it.`
+- `Start the dev server so I can test.`
+- `Commit it.`
+
+**When something's wrong**
+
+- `I did <this> with a real job. I expected <that>, but <this> happened. Find out why before you fix it.`
+- `This screen is too crowded. What does someone need here 80% of the time?`
+- `Explain what this is for and whether we still need it.`
+- `Drop it, and remove the code and designs that go with it.`
+
+**Keeping it healthy**
+
+- `From now on, always <rule>. Write it into CLAUDE.md so I don't have to repeat it.`
+- `Check all the work so far for loose ends and anything uncommitted.`
+- `Your context is nearly full. Hand over to a new session and retire this one.`
+- `Here's a list. Group it, write a plan, and do one target at a time. Let me review each one, but don't wait for me before starting the next.`

@@ -1,0 +1,12 @@
+.env
+.env.*
+!.env.example
+logs/
+__pycache__/
+node_modules/
+.DS_Store
+
+# Stories, use cases and the tracker. They can hold customer names and business detail,
+# so they're ignored by default. If the repository is private, delete this line: then
+# they have history and a backup.
+requirements/

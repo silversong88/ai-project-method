@@ -1,0 +1,135 @@
+# The method
+
+Four ideas hold it together:
+
+1. **Documents drive the code.** User stories and use cases say what the system does. Code that isn't in them isn't finished, and a story that has changed since it was built is open work.
+2. **Decide before you draw, draw before you build.** An answer is quicker to change than a drawing, and a drawing is quicker to change than code.
+3. **The user holds the gates.** They choose what's next, approve each design, and are the only one who can deploy.
+4. **Rules are enforced by scripts where possible.** An AI forgets between sessions. Hooks, tests and checks don't.
+
+## Phase 0: ground rules
+
+Do this before any product work. Every later session relies on it.
+
+**Ask the user** (skip what they've already told you):
+
+- What is it, who is it for, and what should be better once it exists?
+- Where does development run, and where will production run? What else is on those machines that mustn't be disturbed?
+- What are the addresses for each, and who controls the domain names?
+- Which design tool? Check now that you can reach it.
+- Is there a tech stack they want? If not, say you'll propose one in phase 3, once the requirements show what's needed.
+- Should the requirements be committed? Recommend yes if the repository is private. They're ignored by default, because they can hold customer names and business detail.
+- Do they want every prompt and reply logged locally? The log is on by default.
+
+**Set up:**
+
+| What | Where |
+|---|---|
+| The rule book, read at the start of every session | `CLAUDE.md` (from `CLAUDE.template.md`) |
+| The production guard, conversation log, tracker and design-map hooks | `.claude/` |
+| The test runner, which is also the deploy gate | `scripts/test.sh`, stages in `scripts/test-stages.txt` |
+| The deploy script only a person can run | `scripts/deploy-prod.sh`, settings in `project.conf` |
+| The requirements tracker | `scripts/requirements_tracker.py` |
+| Tests for all of the above | `tests/ops/` |
+
+Run `scripts/test.sh`, which also tests the guard. Then make the first commit, if the user agrees.
+
+## Phase 1: read the source documents
+
+Read everything the user supplied, including diagrams and examples of real work. Then report back:
+
+- the kinds of people involved, what each one does, and which of them will use the system
+- the stages work goes through, from first contact to finished
+- what the documents don't say, as a numbered list of open questions
+
+Real examples matter most. They show the exceptions that a tidy workflow diagram leaves out.
+
+**Draw a process map if the workflow is complicated.** Make a Mermaid diagram of how the business works, and give every step a permanent code (`s0001`, `s0002`…). The user can then reply "s0067 comes before s0063". Codes never change meaning and are never reused. Mark steps where AI could help differently. The original project drew this map nine days in and found large corrections, so draw it now.
+
+## Phase 2: user stories and use cases
+
+Write them into `requirements/`, using the files in `requirements/templates/`.
+
+- **User stories** (`US-<ROLE>-<nn>`), one file per role: what a person needs and why, with acceptance criteria that can be tested.
+- **Use cases** (`UC-<nn>`), one file per stage or area: who acts, what must be true first, the main flow in numbered steps, the alternative flows (`2a`, `2b`…) and how things stand at the end.
+- **`README.md`:** roles, stages, ID scheme, index, design map, open questions. Keep it short: it's an index.
+
+Add each use case to the design map as "Not designed yet", then run `python3 scripts/requirements_tracker.py sync`. The tracker lists every item with its status, tests, code and a fingerprint of its text. If a finished item's text changes, it becomes **Changed**, and the next prompt tells the AI it needs development.
+
+**Gate 1:** the user confirms or corrects the stories and use cases.
+
+## Phase 3: pick the next use case
+
+Work on one use case at a time. Recommend one, and say why in a few lines:
+
+- what depends on it, and what it depends on
+- whether the user could try it with real work the same day
+- what the smallest useful version is, and what can wait
+
+Start with the one that creates the records everything else needs. After that, finish what's broken or marked Changed before starting something new.
+
+The first time through, propose the tech stack here too, with reasons, and agree it. Record the choice in `CLAUDE.md`, and add the stack's checks to `scripts/test-stages.txt`.
+
+**Gate 2:** the user picks.
+
+## Phase 4: Q&A
+
+Never go straight from a written use case to a design. A first-draft use case describes how work is done by hand today, and the point is to need less of that.
+
+Read the use case, its stories, the source documents and the neighbouring screens. Summarise the flow and where steps could go. Then ask grouped questions, with your recommendation first. [guides/qa-sessions.md](guides/qa-sessions.md) has the details.
+
+Afterwards, **rewrite the use case and stories from the answers**, with the date and who decided, and run `sync`. An answer that lives only in the chat is lost.
+
+## Phase 5: design
+
+Draw every screen and state in the design tool, at desktop (1440 wide) and mobile (390 wide), including errors, empty states and a list of every field with its rules and messages. [guides/design-first.md](guides/design-first.md) has the details.
+
+**Gate 3:** show the user, change it until they approve, and record the approval on the use case's **Design** line. Copy the approved field rules into the stories as acceptance criteria.
+
+Work with no screen skips this phase.
+
+## Phase 6: build
+
+1. Mark the items: `python3 scripts/requirements_tracker.py set <ID> "In progress"`.
+2. Turn each acceptance criterion into at least one test. See it fail, for the right reason.
+3. Write the least code that passes. Tidy up while it stays green.
+4. Go inside out: rules and sums first, then the database and server, then the screen.
+5. If something has to differ from the design, change the design too. If it's more than a detail, ask again.
+
+Keep logic out of screen code so it can be tested without a browser. Write each field rule once and use it in both the browser and the server. The server's answer is the one that counts.
+
+## Phase 7: check and record
+
+A piece of work is finished when all of these are true:
+
+- [ ] `scripts/test.sh` passes, every stage
+- [ ] The screens have been opened and used in the running app, on desktop and phone sizes
+- [ ] Any test data made for that has been removed
+- [ ] Stories and use cases describe what was built
+- [ ] The designs match the app, and the design map is right
+- [ ] Items are marked done: `python3 scripts/requirements_tracker.py done <ID> --tests <paths> --code <paths>`
+- [ ] `python3 scripts/requirements_tracker.py check` passes
+
+Then tell the user what to try and where, what you decided for them, which tests you added, how the tracker changed, and what you couldn't check.
+
+**Gate 4:** commit when the user asks. One piece of work per commit, with the story and use case IDs in the subject.
+
+**Then the user tries it with real work.** Don't skip this. In the original project, putting one real order through found several faults that a passing test suite hadn't. Treat what they find like this:
+
+- **It doesn't do what the use case says:** it's a bug. Reproduce it with a test, then fix it.
+- **It does, but the use case is wrong:** go back to phase 4. Change the requirement first, then the code.
+
+## Phase 8: deploy
+
+Leave production until there's enough to be useful, but plan it before the first deploy: the server's software, database, secrets, service, `scripts/remote/activate.sh` and `scripts/remote/restart.sh`, backups, and removing test data.
+
+**Gate 5:** the user runs `scripts/deploy-prod.sh` in their own terminal and types the commit id. The script refuses anything that isn't committed, on `main` and passing its tests. It checks the site afterwards and puts the previous release back if it's down. It can't undo a database migration. The AI never runs it.
+
+The original project hadn't deployed to production when this was written. The deploy script is tested against a stand-in server only, so try it on a spare server or a harmless first release before you depend on it.
+
+## Every few weeks
+
+- Run `check` and clear anything Changed or stuck In progress.
+- Look for uncommitted work, unused code from dropped ideas and out-of-date designs.
+- Look at the test times. Speed the suite up with caching and running things side by side, never by skipping tests.
+- Move old detail out of `CLAUDE.md` and `requirements/README.md`.
