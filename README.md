@@ -60,3 +60,7 @@ flowchart TD
 ## Credits
 
 The review by two separate reviewers, the glossary, the bug routine, the look back, complete slices, the test rules, asking questions in dependency order and the list of rejected ideas are adapted from [Matt Pocock's skills](https://github.com/mattpocock/skills) (MIT licence), rewritten to fit this method.
+
+## Licence
+
+[MIT](LICENSE).
