@@ -16,7 +16,7 @@ Do this before any product work. Every later session relies on it.
 - What is it, in a sentence? The project Q&A in phase 2 goes deeper.
 - Where does development run, and where will production run? What else is on those machines that mustn't be disturbed?
 - What are the addresses for each, and who controls the domain names?
-- Which design tool? Check now that you can reach it.
+- Can you reach Paper? Every mock-up is drawn there, so check now by listing its files. If you can't, help the user [connect it](guides/design-first.md#always-use-paper).
 - Is there any technology they must use, or want to avoid? Don't choose the tech stack yet. You'll recommend one at the end of phase 2, once the requirements show what's needed.
 - Should the requirements be committed? Recommend yes if the repository is private. They're ignored by default, because they can hold customer names and business detail.
 - Do they want every prompt and reply logged locally? The log is on by default.
@@ -105,7 +105,7 @@ Sum up what you've understood and wait for the user to confirm it. Then **rewrit
 
 ## Phase 5: design
 
-Draw every screen and state in the design tool, at desktop (1440 wide) and mobile (390 wide), including errors, empty states and a list of every field with its rules and messages. [guides/design-first.md](guides/design-first.md) has the details.
+Draw every screen and state in Paper, at desktop (1440 wide) and mobile (390 wide), including errors, empty states and a list of every field with its rules and messages. [guides/design-first.md](guides/design-first.md) has the details.
 
 **Gate 3:** show the user, change it until they approve, and record the approval on the use case's **Design** line. Copy the approved field rules into the stories as acceptance criteria.
 
@@ -132,7 +132,7 @@ A piece of work is finished when all of these are true:
 - [ ] Two fresh reviewers have checked it, one against the requirements and one against the rules, and their real findings are fixed ([process/review.md](template/process/review.md))
 - [ ] Any test data made for that has been removed
 - [ ] Stories and use cases describe what was built
-- [ ] The designs match the app, and the design map is right
+- [ ] The designs match the app, redundant drawings are off their pages, and the design map is right
 - [ ] Items are marked done: `python3 scripts/requirements_tracker.py done <ID> --tests <paths> --code <paths>`
 - [ ] `python3 scripts/requirements_tracker.py check` passes
 
@@ -158,6 +158,6 @@ The original project hadn't deployed to production when this was written. The de
 ## Every few weeks
 
 - Run `check` and clear anything Changed or stuck In progress.
-- Look for uncommitted work, unused code from dropped ideas and out-of-date designs.
+- Look for uncommitted work, unused code from dropped ideas and out-of-date designs. Ask the user whether the "Old drawings · not used" page can be emptied.
 - Look at the test times. Speed the suite up with caching and running things side by side, never by skipping tests.
 - Move old detail out of `CLAUDE.md` and `requirements/README.md`.

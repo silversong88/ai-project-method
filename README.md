@@ -54,7 +54,7 @@ flowchart TD
 ## What it needs
 
 - **Any AI assistant that can edit files and run commands.** The hooks in the template run by themselves only in Claude Code. [AGENTS.md](AGENTS.md) says what other assistants do by hand.
-- **A design tool the AI can draw in.** The original used [Paper](https://paper.design) through its MCP server. Figma or plain HTML mock-ups work too.
+- **[Paper](https://paper.design), for every mock-up.** The AI draws in it through [Paper's MCP server](https://paper.design/docs/mcp).
 - **Python 3, bash and git** for the scripts. The method doesn't depend on any language or framework.
 
 ## Credits

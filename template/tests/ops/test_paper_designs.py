@@ -96,6 +96,11 @@ class PaperDesignsHookTest(unittest.TestCase):
 
     # after a Paper change
 
+    def test_the_first_change_reminds_about_redundant_drawings(self):
+        context = self.after("mcp__paper__write_html", {"fileId": LIVE_ID, "html": "<div/>"})
+        self.assertIn("redundant", context)
+        self.assertIn("Old drawings · not used", context)
+
     def test_reminds_to_update_the_map_after_the_first_change_to_a_file(self):
         context = self.after("mcp__paper__write_html", {"fileId": LIVE_ID, "html": "<div/>"})
         self.assertIn("App designs · 1", context)
