@@ -42,6 +42,8 @@ Silence isn't a yes. A yes for one design or commit doesn't cover the next. The 
 - **Someone else reviews it.** Two fresh reviewers check each piece of work before you offer to commit it.
 - **One word for each thing.** Use the words in `GLOSSARY.md`, and add to it as they're agreed.
 - **Design first.** No screen, or change to a screen, is coded before its design is approved.
+- **Always draw in Paper.** Never swap in HTML pages, images or another tool. If you can't reach Paper, stop and tell the user.
+- **Clear redundant drawings.** When a design is updated, move the drawings it replaces off its page in the same piece of work. Delete them only when the user says so.
 - **Requirements and code stay in step.** Change one and you change the other in the same piece of work.
 - **Every field is validated,** in the browser and on the server, with the same rules and messages.
 - **Never deploy to production,** and never reword a command to get past the guard.

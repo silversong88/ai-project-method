@@ -32,7 +32,7 @@ User stories and use cases, written from `project-brief.md` and {{SOURCE DOCUMEN
 
 ## Where the designs are
 
-The only map from use case to design. Every use case needs a row. Use "Not designed yet" or "No screen" in place of a file.
+The only map from use case to design. Every use case needs a row. Use "Not designed yet" or "No screen" in place of a file. Designs are always Paper files. Don't map the page "Old drawings · not used".
 
 | Design file | File ID | Holds |
 |---|---|---|

@@ -2,6 +2,17 @@
 
 No screen is coded, or changed, before its design is approved. That includes small ones.
 
+## Always use Paper
+
+Every mock-up is drawn in [Paper](https://paper.design), through its MCP server. Don't swap in HTML pages, images or another tool, even for a quick idea.
+
+[Paper's setup page](https://paper.design/docs/mcp) covers both ways to connect:
+
+- **On the user's computer:** install Paper Desktop and keep the design file open in it.
+- **From the cloud:** connect to Paper's remote server, `https://mcp.paper.design`, and have the user sign in.
+
+If you can't reach Paper, say so and help the user connect it. Work with no screen can carry on, but screens wait.
+
 ## What to draw
 
 - **Every screen and state, twice:** desktop (1440 wide) and mobile (390 wide).
@@ -33,13 +44,23 @@ Show the design and say what to look at. Then wait. "Looks nice" with a change r
 
 ## Keep designs and app the same
 
-When a screen changes in code, even in a small way, update its artboards in the same piece of work. Edit them in place and don't leave old versions behind.
+When a screen changes in code, even in a small way, update its artboards in the same piece of work. Edit them in place.
+
+## Clear away redundant drawings
+
+Each use case's page shows only the current design, so nobody builds from an old one. When you update a design, clear up in the same piece of work:
+
+1. **Look for what the change makes redundant:** an earlier version, a state that no longer exists, options that weren't picked, and a mobile version whose desktop has gone. Check other use cases' pages too if they show the same screen.
+2. **Move them to a page called "Old drawings · not used"** in the same file. Never build from that page.
+3. **Update the map and the Design line,** and tell the user what you moved.
+
+- **Comparing versions:** drawings can sit side by side while the user chooses. Once they've picked, the rest are redundant.
+- **Not sure it's redundant?** Leave it and ask. A drawing that shows something no other drawing does isn't redundant.
+- **Deleting for good:** only when the user says so, because you may not be able to undo it. Ask when the use case is finished, or when the file is getting large.
+- **The user's own sketches** are never redundant. Leave them alone.
+
+## Keep the map right
 
 "Where the designs are" in `requirements/README.md` is the only map from use case to design file and page. Update it whenever a design is added, moved or renamed. The tracker's `check` fails if a use case isn't on it, and a hook blocks Paper files that aren't listed.
 
 **Design files can fill up.** The original project hit Paper's size limit twice, with a warning about losing data. Start a second file before the first gets large. Once a file is full, only read it, and put new designs in another.
-
-## If you don't use Paper
-
-- **Figma or another tool:** put its file IDs in the map. The hook only watches Paper, so check the map yourself, or adapt `.claude/hooks/paper_designs.py`.
-- **No design tool:** make static HTML pages in `designs/<UC-id>/`, one per state, and put that folder in the map. Everything else still applies.

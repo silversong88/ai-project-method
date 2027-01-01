@@ -68,6 +68,15 @@ class StartProjectTest(unittest.TestCase):
             self.assertTrue((self.dir / path).is_file(), f"{path} wasn't copied")
             self.assertIn(path, rules, f"CLAUDE.md never points to {path}")
 
+    def test_a_new_project_always_draws_in_paper_and_clears_redundant_drawings(self):
+        self.start()
+        rules = (self.dir / "CLAUDE.md").read_text()
+        design = rules.split("## Design first")[1].split("\n## ")[0]
+        self.assertIn("is designed in Paper", design)
+        self.assertNotIn("{{", design)
+        self.assertIn("redundant", design)
+        self.assertIn("Old drawings · not used", design)
+
     def test_never_overwrites_what_is_there(self):
         self.dir.mkdir()
         (self.dir / "CLAUDE.md").write_text("mine")

@@ -9,6 +9,7 @@ What cost time, and what to do about it.
 | The process map came nine days in and corrected a lot of what was already built. | Draw it in phase 1 if the workflow is complicated. |
 | A planning screen was designed, built, redesigned, then removed, because the work it organised could be automatic. | Ask "should this step exist?" before "how should it look?" |
 | The layout was changed after many screens were drawn, and they had to be restyled. | Settle the design system during the first use case or two. |
+| On a later project, replaced drawings stayed on the page until the user asked for them to go. | Clear redundant drawings off the page whenever a design is updated ([design first](design-first.md#clear-away-redundant-drawings)). |
 | Browser end-to-end tests made test-first work slow, and were dropped on the first day. | Test rules, sums and server code quickly. Open the screen to check the rest. |
 | The test suite crept from 15 seconds to around a minute as tests grew. | Print the time of each stage. Use caches, parallel stages and cheap database set-up. Never skip tests in the gate. |
 | Passing tests missed faults that one real order found. | The user tries each finished piece with real work. |

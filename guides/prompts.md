@@ -26,6 +26,7 @@ You don't need exact wording. These cover the usual steps.
 
 - `I did <this> with a real job. I expected <that>, but <this> happened. Make it fail on demand before you guess why.`
 - `This screen is too crowded. What does someone need here 80% of the time?`
+- `Clear away the drawings this change makes redundant.` then, when you're sure, `Delete the old drawings for good.`
 - `Explain what this is for and whether we still need it.`
 - `Drop it, remove the code and designs that go with it, and note why in not-doing.md.`
 

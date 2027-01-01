@@ -66,11 +66,13 @@ Work one test at a time:
 
 ## Design first
 
-Every screen, and every change to one, is designed in {{DESIGN TOOL}} and approved by the user before it's coded. Work with no screen doesn't wait.
+Every screen, and every change to one, is designed in Paper and approved by the user before it's coded. Work with no screen doesn't wait.
 
+- Always use Paper, never HTML pages, images or another tool. If you can't reach it, stop and tell the user.
 - Draw every state at desktop (1440) and mobile (390), plus a field rules sheet.
 - One page per use case. Artboards are named `<use case> · <number> <state> · Desktop|Mobile`.
 - When a screen changes in code, update its artboards in place in the same piece of work.
+- When a design is updated, clear the drawings it makes redundant off its page in the same piece of work. Move them to the page "Old drawings · not used" in the same file. Never build from that page, and delete from it only when the user says so.
 - "Where the designs are" in `requirements/README.md` is the only map to the design files. Update it, and the item's Design line, with every design change.
 - If a design file gets too large, stop, tell the user and agree a new one.
 

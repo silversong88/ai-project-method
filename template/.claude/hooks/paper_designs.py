@@ -6,7 +6,7 @@ requirements/README.md says which file and page holds each use case. Before a Pa
 this blocks any file the map doesn't list as live (the retired file, a stray copy, or a new
 file that hasn't been added to the map yet). After Claude first changes a Paper file in a
 session, and after every change to pages or files, it reminds Claude to update the map and
-the Design lines, so development builds from the latest design.
+the Design lines, and to clear away redundant drawings, so development builds from the latest design.
 """
 import json
 import os
@@ -67,7 +67,8 @@ def after(tool, tool_input, live, session):
         message = (f'You changed Paper file "{names.get(file_id, file_id)}". Before you finish this piece of work, '
                    f"keep the requirements in step with the design: {MAP} (the use case's file and page, "
                    "for new or moved designs), and the Design line of each use case or story you designed "
-                   "(what changed, and whether the user approved it). Then run "
+                   "(what changed, and whether the user approved it). Move any drawing this change makes "
+                   'redundant to the page "Old drawings · not used". Then run '
                    "scripts/requirements_tracker.py sync and check.")
     return {"hookEventName": "PostToolUse", "additionalContext": message}
 
